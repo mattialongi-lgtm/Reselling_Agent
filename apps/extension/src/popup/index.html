@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deal Finder</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Deal Finder</h1>
+        <span id="status">Idle</span>
+      </header>
+      <label>
+        Backend URL
+        <input id="backendUrl" type="url" value="http://localhost:8000" />
+      </label>
+      <button id="analyze">Analyze listing</button>
+      <section id="result" hidden></section>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
+

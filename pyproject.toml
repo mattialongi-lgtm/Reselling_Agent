@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reselling-agent"
+version = "0.1.0"
+description = "AI-assisted PlayStation/gaming-tech reselling deal finder MVP"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14",
+  "apscheduler>=3.10",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "sqlalchemy>=2.0",
+  "uvicorn[standard]>=0.34"
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=25.1",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "ruff>=0.9"
+]
+
+[tool.setuptools.packages.find]
+where = [".", "packages"]
+include = ["apps*", "reselling_core*"]
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Reselling Deal Finder",
+  "version": "0.1.0",
+  "description": "Analyze PlayStation and gaming-tech listings against backend price intelligence.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://*.ebay.com/*",
+    "https://*.ebay.it/*",
+    "https://*.ebay.co.uk/*",
+    "https://*.ebay.de/*",
+    "https://*.ebay.fr/*",
+    "https://*.ebay.es/*"
+  ],
+  "action": {
+    "default_popup": "dist/src/popup/index.html",
+    "default_title": "Deal Finder"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.ebay.com/*",
+        "https://*.ebay.it/*",
+        "https://*.ebay.co.uk/*",
+        "https://*.ebay.de/*",
+        "https://*.ebay.fr/*",
+        "https://*.ebay.es/*"
+      ],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
